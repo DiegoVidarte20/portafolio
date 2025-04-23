@@ -1,0 +1,104 @@
+import { Mail, Github, Linkedin } from "lucide-react"
+import { motion } from "framer-motion"
+import { useInView } from "react-intersection-observer"
+
+const Contacto = () => {
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 })
+
+  return (
+    <section id="contacto" className="py-20 bg-white text-black dark:bg-[#0f172a] dark:text-white transition-colors duration-300">
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="text-center mb-16">
+          <span className="inline-block mb-2 text-sm px-4 py-1 bg-teal-100 text-teal-700 rounded-full dark:bg-teal-500/10 dark:text-teal-400">
+            Contacto
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">¿Hablamos?</h2>
+          <p className="text-gray-700 dark:text-gray-300">¿Interesado en trabajar juntos o tienes alguna pregunta?</p>
+        </div>
+
+        <div ref={ref} className="grid md:grid-cols-5 bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.5 }}
+            className="md:col-span-2 p-8 bg-gradient-to-br from-teal-500 to-indigo-500 text-white"
+          >
+            <h3 className="text-xl font-semibold mb-6">Información de contacto</h3>
+            <p className="mb-8 opacity-90">
+              Completa el formulario y me pondré en contacto contigo lo antes posible.
+            </p>
+
+            <div className="space-y-6">
+              <div className="flex items-center gap-4">
+                <div className="p-2 rounded-full bg-white/20">
+                  <Mail size={20} />
+                </div>
+                <span>tunombre@ejemplo.com</span>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="p-2 rounded-full bg-white/20">
+                  <Github size={20} />
+                </div>
+                <span>github.com/tunombre</span>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="p-2 rounded-full bg-white/20">
+                  <Linkedin size={20} />
+                </div>
+                <span>linkedin.com/in/tunombre</span>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={inView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="md:col-span-3 p-8"
+          >
+            <form className="space-y-6">
+              <div className="grid grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-medium mb-2">Nombre</label>
+                  <input
+                    type="text"
+                    className="w-full px-4 py-2 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-400"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">Email</label>
+                  <input
+                    type="email"
+                    className="w-full px-4 py-2 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-400"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-2">Asunto</label>
+                <input
+                  type="text"
+                  className="w-full px-4 py-2 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-400"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-2">Mensaje</label>
+                <textarea
+                  rows={5}
+                  className="w-full px-4 py-2 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-400"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                className="w-full py-2 px-6 rounded-md text-white bg-gradient-to-r from-teal-500 to-indigo-500 hover:from-teal-600 hover:to-indigo-600"
+              >
+                Enviar mensaje
+              </button>
+            </form>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default Contacto;
