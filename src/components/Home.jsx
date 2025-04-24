@@ -61,7 +61,7 @@ const Home = () => {
             </nav>
 
             <div className="flex items-center gap-2">
-              <button onClick={() => setDarkMode(!darkMode)} className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 transition">
+              <button onClick={() => setDarkMode(!darkMode)} className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 transition cursor-pointer">
                 {darkMode ? <Sun size={20} /> : <Moon size={20} />}
               </button>
               <button className="bg-gradient-to-r from-teal-500 to-indigo-500 hover:from-teal-600 hover:to-indigo-600 text-white px-4 py-2 rounded-md font-semibold">
