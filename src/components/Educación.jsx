@@ -1,62 +1,45 @@
 import { motion } from "framer-motion"
-import { useInView } from "react-intersection-observer"
+import { trayectoria } from "../data"
+import { SectionHeader } from "./ui"
 
-const educacion = [
-  {
-    periodo: "2020 - 2023",
-    titulo: "Grado en Desarrollo Web",
-    institucion: "Universidad Ejemplo",
-    descripcion: "Estudios centrados en desarrollo web, programación y diseño de interfaces."
-  },
-  {
-    periodo: "2023",
-    titulo: "Bootcamp de Desarrollo Frontend",
-    institucion: "Academia Código",
-    descripcion: "Formación intensiva en React, JavaScript moderno y desarrollo de aplicaciones web."
-  },
-  {
-    periodo: "En curso",
-    titulo: "Certificación en UX/UI Design",
-    institucion: "Plataforma Online",
-    descripcion: "Aprendiendo principios de diseño de experiencia de usuario e interfaces."
-  }
-]
-
-export default function Educacion() {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 })
-
+// Trayectoria: formación y experiencia en una sola línea de tiempo
+export default function Trayectoria() {
   return (
-    <section id="educación" className="py-20 bg-white text-black dark:bg-[#0f172a] dark:text-white transition-colors duration-300">
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="text-center mb-16">
-          <span className="inline-block mb-2 text-sm px-4 py-1 bg-teal-100 text-teal-700 rounded-full dark:bg-teal-500/10 dark:text-teal-400">
-            Educación
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Mi formación académica</h2>
-          <p className="text-gray-600 dark:text-gray-300">Mi trayectoria educativa y formación profesional.</p>
+    <section id="trayectoria" className="border-t border-line py-24 md:py-32">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[1fr_1.6fr]">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <SectionHeader index="03" label="trayectoria" title="De dónde vengo">
+            Mi formación y el camino que me trajo al desarrollo frontend.
+          </SectionHeader>
         </div>
 
-        <div ref={ref} className="relative border-l border-gray-300 dark:border-gray-600 space-y-12">
-          {educacion.map((item, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.4, delay: index * 0.2 }}
-              className="relative pl-10"
+        <ol className="relative">
+          <span className="absolute bottom-2 left-[7px] top-2 w-px bg-line" aria-hidden="true" />
+          {trayectoria.map((item, i) => (
+            <motion.li
+              key={item.titulo}
+              initial={{ opacity: 0, x: 16 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="group relative pb-10 pl-10 last:pb-0"
             >
-              <div className="absolute left-[-7px] top-1 w-4 h-4 rounded-full bg-white dark:bg-[#0f172a] border-4 border-[#0f172a] dark:border-white transition-colors duration-300"></div>
-              <div className="bg-gray-100 dark:bg-[#1e293b] p-6 rounded-lg border border-gray-300 dark:border-gray-600 transition-colors duration-300">
-                <span className="inline-block mb-2 text-xs font-medium px-3 py-1 bg-indigo-100 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400 rounded-full">
-                  {item.periodo}
-                </span>
-                <h3 className="text-xl font-semibold mb-1">{item.titulo}</h3>
-                <p className="text-gray-700 dark:text-gray-400 font-medium mb-2">{item.institucion}</p>
-                <p className="text-gray-600 dark:text-gray-400 text-sm">{item.descripcion}</p>
+              <span
+                className={`absolute left-0 top-1.5 h-[15px] w-[15px] rounded-full border-2 ${
+                  i === 0 ? "border-accent bg-accent" : "border-line bg-bg group-hover:border-accent"
+                } transition-colors`}
+                aria-hidden="true"
+              />
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
+                <span className={i === 0 ? "text-accent-ink" : "text-muted"}>{item.periodo}</span>
+                <span className="rounded-full border border-line px-2 py-0.5 text-muted">{item.tipo}</span>
               </div>
-            </motion.div>
+              <h3 className="mt-2 font-display text-xl font-semibold tracking-tight md:text-2xl">{item.titulo}</h3>
+              <p className="mt-1 text-fg/80">{item.lugar}</p>
+              <p className="mt-2 max-w-xl leading-relaxed text-muted">{item.descripcion}</p>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )

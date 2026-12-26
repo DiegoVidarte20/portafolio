@@ -1,41 +1,55 @@
-import { Github, Linkedin, Mail } from "lucide-react"
+import { ArrowUp, Github, Linkedin, Mail } from "lucide-react"
+import { perfil } from "../data"
 
 const Footer = () => {
+  const links = [
+    { href: perfil.github, label: "GitHub", icon: Github },
+    { href: perfil.linkedin, label: "LinkedIn", icon: Linkedin },
+    { href: perfil.email && `mailto:${perfil.email}`, label: "Email", icon: Mail },
+  ].filter((l) => l.href)
+
   return (
-    <footer className="py-8 bg-gray-100 text-gray-700 dark:bg-[#0f172a] dark:text-gray-300 transition-colors duration-300">
-      <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-teal-400 to-indigo-500 flex items-center justify-center text-white font-bold text-sm">
-            DV
+    <footer className="border-t border-line">
+      <div className="mx-auto max-w-6xl px-5 py-14">
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div>
+            <a href="#inicio" className="inline-flex items-center gap-1 font-mono text-lg font-medium">
+              {perfil.iniciales}
+              <span className="h-2 w-2 rounded-full bg-accent" />
+            </a>
+            <p className="mt-3 max-w-sm text-muted">{perfil.titular}</p>
           </div>
-          <span className="font-semibold">Diego Vidarte</span>
+
+          <div className="flex items-center gap-2">
+            {links.map(({ href, label, icon: Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel="noreferrer"
+                aria-label={label}
+                className="grid h-10 w-10 place-items-center rounded-lg border border-line text-muted transition-colors hover:border-accent/50 hover:text-fg"
+              >
+                <Icon size={17} />
+              </a>
+            ))}
+            <a
+              href="#inicio"
+              aria-label="Volver arriba"
+              className="ml-2 grid h-10 w-10 place-items-center rounded-lg bg-accent text-on-accent transition-transform hover:-translate-y-0.5"
+            >
+              <ArrowUp size={17} />
+            </a>
+          </div>
         </div>
 
-        <div className="text-sm">© {new Date().getFullYear()} Diego Vidarte. Todos los derechos reservados.</div>
-
-        <div className="flex gap-4">
-          <a
-            href="#"
-            className="hover:text-teal-500 dark:hover:text-teal-400 transition-colors"
-          >
-            <Github size={18} />
-          </a>
-          <a
-            href="#"
-            className="hover:text-teal-500 dark:hover:text-teal-400 transition-colors"
-          >
-            <Linkedin size={18} />
-          </a>
-          <a
-            href="#"
-            className="hover:text-teal-500 dark:hover:text-teal-400 transition-colors"
-          >
-            <Mail size={18} />
-          </a>
+        <div className="mt-10 flex flex-col justify-between gap-2 border-t border-line pt-6 font-mono text-xs text-muted sm:flex-row">
+          <span>© {new Date().getFullYear()} {perfil.nombre}</span>
+          <span>Hecho con React + Tailwind</span>
         </div>
       </div>
     </footer>
   )
 }
 
-export default Footer;
+export default Footer
