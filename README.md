@@ -1,12 +1,24 @@
-# React + Vite
+# Portafolio de Diego Vidarte
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portafolio web personal de Diego Vidarte, desarrollador frontend.
 
-Currently, two official plugins are available:
+## Tecnologías
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19 y Vite 6
+- Tailwind CSS 4
+- Framer Motion
+- EmailJS para el formulario de contacto
 
-## Expanding the ESLint configuration
+## Uso en local
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+## Scripts
+
+- `npm run dev`: servidor de desarrollo
+- `npm run build`: compilación de producción
+- `npm run preview`: vista previa de la compilación
+- `npm run lint`: revisión con ESLint
