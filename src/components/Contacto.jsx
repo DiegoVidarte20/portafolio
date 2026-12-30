@@ -12,6 +12,9 @@ const EMAILJS = {
   publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
 }
 
+// Sin las claves el formulario no puede enviar, así que se oculta hasta que existan.
+const formularioActivo = Object.values(EMAILJS).every(Boolean)
+
 const input =
   "w-full rounded-lg border border-line bg-bg px-4 py-3 text-fg placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15"
 
@@ -62,7 +65,7 @@ const Contacto = () => {
           ¿Tienes un proyecto, una oferta o solo quieres saludar? Escríbeme y te respondo lo antes posible.
         </SectionHeader>
 
-        <div className="grid gap-5 lg:grid-cols-[1fr_1.4fr]">
+        <div className={`grid gap-5 ${formularioActivo ? "lg:grid-cols-[1fr_1.4fr]" : ""}`}>
           {/* Canales */}
           <Reveal className="flex flex-col gap-4">
             <div className="rounded-2xl border border-line bg-surface p-6">
@@ -102,35 +105,37 @@ const Contacto = () => {
           </Reveal>
 
           {/* Formulario */}
-          <Reveal delay={0.1}>
-            <form ref={form} onSubmit={enviar} className="space-y-5 rounded-2xl border border-line bg-surface p-6 md:p-8">
-              <div className="grid gap-5 sm:grid-cols-2">
-                <Campo label="Nombre">
-                  <input type="text" name="name" required autoComplete="name" placeholder="Tu nombre" className={input} />
+          {formularioActivo && (
+            <Reveal delay={0.1}>
+              <form ref={form} onSubmit={enviar} className="space-y-5 rounded-2xl border border-line bg-surface p-6 md:p-8">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Campo label="Nombre">
+                    <input type="text" name="name" required autoComplete="name" placeholder="Tu nombre" className={input} />
+                  </Campo>
+                  <Campo label="Email">
+                    <input type="email" name="email" required autoComplete="email" placeholder="tu@correo.com" className={input} />
+                  </Campo>
+                </div>
+                <Campo label="Asunto">
+                  <input type="text" name="title" required placeholder="¿De qué quieres hablar?" className={input} />
                 </Campo>
-                <Campo label="Email">
-                  <input type="email" name="email" required autoComplete="email" placeholder="tu@correo.com" className={input} />
+                <Campo label="Mensaje">
+                  <textarea name="message" rows={5} required placeholder="Cuéntame un poco más..." className={`${input} resize-y`} />
                 </Campo>
-              </div>
-              <Campo label="Asunto">
-                <input type="text" name="title" required placeholder="¿De qué quieres hablar?" className={input} />
-              </Campo>
-              <Campo label="Mensaje">
-                <textarea name="message" rows={5} required placeholder="Cuéntame un poco más..." className={`${input} resize-y`} />
-              </Campo>
-              <button type="submit" disabled={estado === "sending"} className={`${btnPrimary} w-full !py-3 disabled:opacity-70`}>
-                {estado === "sending" ? (
-                  <>
-                    <Loader2 size={16} className="animate-spin" /> Enviando...
-                  </>
-                ) : (
-                  <>
-                    Enviar mensaje <Send size={15} />
-                  </>
-                )}
-              </button>
-            </form>
-          </Reveal>
+                <button type="submit" disabled={estado === "sending"} className={`${btnPrimary} w-full !py-3 disabled:opacity-70`}>
+                  {estado === "sending" ? (
+                    <>
+                      <Loader2 size={16} className="animate-spin" /> Enviando...
+                    </>
+                  ) : (
+                    <>
+                      Enviar mensaje <Send size={15} />
+                    </>
+                  )}
+                </button>
+              </form>
+            </Reveal>
+          )}
         </div>
       </div>
 
