@@ -5,11 +5,11 @@ import emailjs from "@emailjs/browser"
 import { perfil } from "../data"
 import { Reveal, SectionHeader, btnPrimary } from "./ui"
 
-// Las claves se leen de .env (ver .env.example); si no existen, usa las de antes.
+// Las claves se leen de .env en local (ver .env.example) y de los secretos del repo en GitHub Actions.
 const EMAILJS = {
-  service: import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_2opwk17",
-  template: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_2bkic29",
-  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "Sz6kzuQYMbyjRZuLF",
+  service: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+  template: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
 }
 
 const input =

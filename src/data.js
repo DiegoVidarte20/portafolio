@@ -20,7 +20,7 @@ export const perfil = {
   email: "diegovidarte2022@gmail.com",
   github: "https://github.com/DiegoVidarte20",
   linkedin: "", // TODO: pega aquí tu URL de LinkedIn
-  cv: "", // TODO: pon tu CV en /public (ej. "/cv-diego-vidarte.pdf") y escribe la ruta aquí
+  cv: "", // TODO: pon tu CV en /public (ej. "cv-diego-vidarte.pdf", sin "/" al inicio) y escribe la ruta aquí
 }
 
 export const stats = [
@@ -35,7 +35,7 @@ export const skills = {
 }
 
 // El primer proyecto se muestra destacado (grande).
-// imagen: pon una captura en /public/proyectos/ y escribe la ruta (ej. "/proyectos/ecommerce.png").
+// imagen: pon una captura en /public/proyectos/ y escribe la ruta (ej. "proyectos/ecommerce.png", sin "/" al inicio).
 export const proyectos = [
   {
     titulo: "E-commerce App",
