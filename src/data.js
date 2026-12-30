@@ -5,7 +5,7 @@
 // =====================================================================
 
 export const perfil = {
-  nombre: "Diego Vidarte Castañeda",
+  nombre: "Diego Sebastián Vidarte Castañeda",
   iniciales: "dv",
   rol: "Desarrollador Frontend",
   ubicacion: "Perú", // TODO: ajustar ciudad si quieres (ej. "Lima, Perú")
